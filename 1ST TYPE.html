@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School of Nursing – NAUTH Nnewi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #122040;
+    --gold: #c8972a;
+    --gold-light: #e4b84a;
+    --cream: #f9f5ee;
+    --white: #ffffff;
+    --text: #1a2340;
+    --muted: #6b7a99;
+    --border: rgba(200,151,42,0.2);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,22,40,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px;}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .nav-logo .emblem{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+  .nav-logo-text{display:flex;flex-direction:column;}
+  .nav-logo-text span:first-child{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--white);font-weight:700;line-height:1.1;}
+  .nav-logo-text span:last-child{font-size:0.65rem;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;}
+  .nav-links{display:flex;gap:0;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.82rem;font-weight:500;padding:0.5rem 1rem;letter-spacing:0.04em;transition:color 0.2s;text-transform:uppercase;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{background:var(--gold);color:var(--navy);padding:0.5rem 1.2rem;border-radius:4px;font-size:0.8rem;font-weight:600;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s;text-transform:uppercase;}
+  .nav-cta:hover{background:var(--gold-light);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all 0.3s;}
+
+  /* PAGE ROUTER */
+  .page{display:none;min-height:100vh;padding-top:70px;}
+  .page.active{display:block;}
+
+  /* HERO */
+  #page-home .hero{position:relative;min-height:calc(100vh - 70px);background:var(--navy);display:flex;align-items:center;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="30%" cy="40%"><stop offset="0%" stop-color="%23c8972a" stop-opacity="0.12"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><rect width="100" height="100" fill="url(%23g)"/></svg>');opacity:1;}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,151,42,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,42,0.04) 1px,transparent 1px);background-size:60px 60px;}
+  .hero-content{position:relative;max-width:1280px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .hero-left{}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,151,42,0.12);border:1px solid var(--border);border-radius:100px;padding:0.4rem 1rem;margin-bottom:1.5rem;}
+  .hero-badge span{font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;}
+  .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);color:var(--white);line-height:1.15;margin-bottom:1.2rem;}
+  h1 em{color:var(--gold);font-style:normal;}
+  .hero-sub{font-size:1rem;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:2rem;max-width:480px;}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--navy);padding:0.85rem 2rem;border-radius:6px;font-size:0.85rem;font-weight:700;text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.2s;cursor:pointer;border:none;display:inline-block;}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:var(--white);padding:0.85rem 2rem;border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.25);transition:all 0.2s;cursor:pointer;display:inline-block;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .hero-right{display:flex;align-items:center;justify-content:center;}
+  .hero-card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:16px;padding:2rem;display:grid;gap:1rem;min-width:300px;}
+  .stat-item{border-bottom:1px solid var(--border);padding-bottom:1rem;}
+  .stat-item:last-child{border-bottom:none;padding-bottom:0;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold);font-weight:900;line-height:1;}
+  .stat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem;}
+  .container{max-width:1280px;margin:0 auto;}
+  .section-label{font-size:0.72rem;color:var(--gold);letter-spacing:0.16em;text-transform:uppercase;font-weight:600;margin-bottom:0.75rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy);line-height:1.2;margin-bottom:1rem;}
+  .section-title.light{color:var(--white);}
+  .section-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:560px;}
+
+  /* ABOUT STRIP */
+  .about-strip{background:var(--white);border-top:4px solid var(--gold);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:0.95rem;}
+  .about-image{background:linear-gradient(135deg,var(--navy) 0%,var(--deep) 100%);border-radius:12px;min-height:360px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .about-image-inner{text-align:center;color:var(--white);}
+  .about-image-inner .icon{font-size:4rem;margin-bottom:1rem;}
+  .about-image-inner p{font-size:0.8rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;}
+  .about-image::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(200,151,42,0.1)" stroke-width="1"/><circle cx="100" cy="100" r="55" fill="none" stroke="rgba(200,151,42,0.08)" stroke-width="1"/><circle cx="100" cy="100" r="30" fill="none" stroke="rgba(200,151,42,0.06)" stroke-width="1"/></svg>') center/cover;}
+  .about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+  .highlight-item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem;background:var(--cream);border-radius:8px;border-left:3px solid var(--gold);}
+  .highlight-item span{font-size:0.82rem;color:var(--text);font-weight:500;}
+
+  /* PROGRAMS */
+  .programs-section{background:var(--navy);position:relative;overflow:hidden;}
+  .programs-section::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(200,151,42,0.08) 0%,transparent 70%);}
+  .programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+  .program-card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:all 0.3s;cursor:pointer;}
+  .program-card:hover{background:rgba(200,151,42,0.08);border-color:var(--gold);transform:translateY(-4px);}
+  .program-icon{width:48px;height:48px;background:rgba(200,151,42,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;}
+  .program-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);margin-bottom:0.5rem;}
+  .program-card p{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6;}
+  .program-duration{margin-top:1rem;font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;}
+
+  /* ADMISSIONS */
+  .admissions-section{background:var(--cream);}
+  .admissions-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;}
+  .req-list{margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;}
+  .req-item{display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:var(--white);border-radius:8px;border:1px solid rgba(0,0,0,0.06);}
+  .req-num{min-width:28px;height:28px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;}
+  .req-text h4{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:2px;}
+  .req-text p{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+  .admission-card{background:var(--navy);border-radius:12px;padding:2rem;position:sticky;top:90px;}
+  .admission-card h3{font-family:'Playfair Display',serif;color:var(--white);font-size:1.3rem;margin-bottom:1.5rem;}
+  .date-item{display:flex;justify-content:space-between;padding:0.85rem 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .date-item:last-of-type{border-bottom:none;}
+  .date-item .label{font-size:0.8rem;color:rgba(255,255,255,0.5);}
+  .date-item .value{font-size:0.8rem;color:var(--gold);font-weight:600;}
+  .apply-btn{width:100%;margin-top:1.5rem;background:var(--gold);color:var(--navy);border:none;padding:0.9rem;border-radius:6px;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:background 0.2s;}
+  .apply-btn:hover{background:var(--gold-light);}
+
+  /* FACULTY */
+  .faculty-section{background:var(--white);}
+  .faculty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;}
+  .faculty-card{text-align:center;padding:1.5rem 1rem;}
+  .faculty-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--deep));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid var(--gold);}
+  .faculty-card h4{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--navy);margin-bottom:0.25rem;}
+  .faculty-card .title{font-size:0.75rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;}
+  .faculty-card .dept{font-size:0.75rem;color:var(--muted);margin-top:0.25rem;}
+
+  /* NEWS */
+  .news-section{background:var(--cream);}
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+  .news-card{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);transition:transform 0.2s,box-shadow 0.2s;}
+  .news-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.08);}
+  .news-img{height:160px;background:linear-gradient(135deg,var(--navy),var(--deep));display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+  .news-body{padding:1.25rem;}
+  .news-tag{font-size:0.68rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;}
+  .news-body h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin:0.5rem 0;line-height:1.35;}
+  .news-body p{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+  .news-date{font-size:0.72rem;color:var(--muted);margin-top:0.75rem;}
+
+  /* CONTACT */
+  .contact-section{background:var(--navy);position:relative;overflow:hidden;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .contact-info-list{margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem;}
+  .contact-info-item{display:flex;gap:1rem;align-items:flex-start;}
+  .contact-icon{min-width:40px;height:40px;background:rgba(200,151,42,0.12);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+  .contact-info-item h4{font-size:0.82rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;}
+  .contact-info-item p{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.6;}
+  .contact-form{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:2rem;}
+  .contact-form h3{font-family:'Playfair Display',serif;color:var(--white);font-size:1.3rem;margin-bottom:1.5rem;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .form-group{margin-bottom:1rem;}
+  .form-group label{display:block;font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:0.7rem 0.9rem;color:var(--white);font-size:0.85rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-group select option{background:var(--navy);}
+
+  /* FOOTER */
+  footer{background:#060e1a;padding:3rem 2rem 1.5rem;border-top:1px solid var(--border);}
+  .footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+  .footer-brand h3{font-family:'Playfair Display',serif;color:var(--white);font-size:1.1rem;margin-bottom:0.75rem;}
+  .footer-brand p{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.7;}
+  .footer-col h4{font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;margin-bottom:1rem;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:0.5rem;}
+  .footer-col ul li a{font-size:0.8rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;}
+  .footer-col ul li a:hover{color:var(--gold);}
+  .footer-bottom{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);}
+  .footer-bottom p{font-size:0.75rem;color:rgba(255,255,255,0.25);}
+  .footer-bottom .nmcn{font-size:0.72rem;color:var(--gold);}
+
+  /* OTHER PAGES */
+  .page-hero{background:var(--navy);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+  .page-hero::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23c8972a" stop-opacity="0.08"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><rect width="100" height="100" fill="url(%23g)"/></svg>');}
+  .page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:0.75rem;position:relative;}
+  .page-hero p{font-size:0.95rem;color:rgba(255,255,255,0.55);position:relative;}
+  .breadcrumb{display:flex;justify-content:center;gap:0.5rem;margin-bottom:1rem;position:relative;}
+  .breadcrumb span{font-size:0.75rem;color:rgba(255,255,255,0.35);}
+  .breadcrumb a{font-size:0.75rem;color:var(--gold);text-decoration:none;}
+
+  /* ACCREDITATION BANNER */
+  .accred-bar{background:var(--gold);padding:0.75rem 2rem;text-align:center;}
+  .accred-bar p{font-size:0.8rem;font-weight:600;color:var(--navy);letter-spacing:0.05em;}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero-content,.about-grid,.contact-grid,.admissions-layout{grid-template-columns:1fr;}
+    .programs-grid,.faculty-grid,.news-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .hero-right{display:none;}
+    .form-row{grid-template-columns:1fr;}
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+  }
+  @media(max-width:600px){
+    .programs-grid,.faculty-grid,.news-grid{grid-template-columns:1fr;}
+    .about-highlights{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--navy);z-index:999;padding-top:80px;flex-direction:column;align-items:center;gap:1rem;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--white);text-decoration:none;font-size:1.2rem;font-weight:500;padding:0.75rem 2rem;border-bottom:1px solid rgba(255,255,255,0.07);width:80%;text-align:center;}
+  .mobile-menu a:hover{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- ACCREDITATION BANNER -->
+<div class="accred-bar">
+  <p>✦ Fully Accredited by the Nursing & Midwifery Council of Nigeria (NMCN) · Admission Quota: 50 Students per Session ✦</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <div class="emblem">✚</div>
+      <div class="nav-logo-text">
+        <span>School of Nursing</span>
+        <span>NAUTH · Nnewi · Est. 1990</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('programmes')">Programmes</a></li>
+      <li><a href="#" onclick="showPage('admissions')">Admissions</a></li>
+      <li><a href="#" onclick="showPage('faculty')">Faculty</a></li>
+      <li><a href="#" onclick="showPage('news')">News</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta" onclick="showPage('admissions')">Apply Now</a>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMobile()">Home</a>
+  <a href="#" onclick="showPage('about');toggleMobile()">About</a>
+  <a href="#" onclick="showPage('programmes');toggleMobile()">Programmes</a>
+  <a href="#" onclick="showPage('admissions');toggleMobile()">Admissions</a>
+  <a href="#" onclick="showPage('faculty');toggleMobile()">Faculty</a>
+  <a href="#" onclick="showPage('news');toggleMobile()">News</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()">Contact</a>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="dot"></span><span>NMCN Fully Accredited Institution</span></div>
+        <h1>Training <em>Compassionate</em> Nurses for a Healthier Nigeria</h1>
+        <p class="hero-sub">The School of Nursing, NAUTH Nnewi — established 1990 — is a premier nursing training institution affiliated with Nnamdi Azikiwe University Teaching Hospital, Anambra State.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('admissions')">Apply for Admission</button>
+          <button class="btn-outline" onclick="showPage('about')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="stat-item">
+            <div class="stat-num">1990</div>
+            <div class="stat-label">Year Established</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">35+</div>
+            <div class="stat-label">Years of Excellence</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50</div>
+            <div class="stat-label">Annual Intake Quota</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Accredited Programmes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title">Rooted in NAUTH. Serving Nigeria.</h2>
+          <p>The School of Nursing is an integral arm of the Nnamdi Azikiwe University Teaching Hospital (NAUTH), Nnewi. What began as a community hospital in 1990 grew into ASUTECH and was later taken over by the Federal Government in 1992, becoming NAUTH — a federal tertiary health institution of national repute.</p>
+          <p>Our school produces Registered Nurses and Midwives who are clinically competent, ethically grounded, and equipped to serve in any healthcare setting across Nigeria and beyond.</p>
+          <div class="about-highlights">
+            <div class="highlight-item"><span>✚ Federal Teaching Hospital Affiliation</span></div>
+            <div class="highlight-item"><span>✚ NMCN Full Accreditation</span></div>
+            <div class="highlight-item"><span>✚ State-of-the-Art Clinical Training</span></div>
+            <div class="highlight-item"><span>✚ JAMB Not Required</span></div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div class="about-image-inner">
+            <div class="icon">🏥</div>
+            <p>NAUTH Nnewi Campus</p>
+            <p style="margin-top:8px;font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.7);">Nnewi, Anambra State</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS PREVIEW -->
+  <section class="programs-section">
+    <div class="container">
+      <div class="section-label" style="color:var(--gold)">Academic Programmes</div>
+      <h2 class="section-title light">Two Pathways to a Nursing Career</h2>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-icon">🩺</div>
+          <h3>Basic Nursing Programme</h3>
+          <p>A comprehensive 3-year programme leading to qualification as a Registered Nurse (RN). Covers clinical nursing, anatomy, pharmacology, and ethics with hands-on hospital training at NAUTH.</p>
+          <div class="program-duration">3 Years · Certificate</div>
+        </div>
+        <div class="program-card">
+          <div class="program-icon">👶</div>
+          <h3>Basic Midwifery Programme</h3>
+          <p>A specialised programme training students in obstetrics, gynaecology, maternal and child health, and safe delivery practices to qualify as a Registered Midwife.</p>
+          <div class="program-duration">18 Months · Post-Basic Certificate</div>
+        </div>
+        <div class="program-card">
+          <div class="program-icon">🎓</div>
+          <h3>BNSc (NAU Affiliation)</h3>
+          <p>The Department of Nursing Sciences at Nnamdi Azikiwe University, Nnewi campus, offers a Bachelor of Nursing Science degree — combining academic rigour with clinical depth.</p>
+          <div class="program-duration">5 Years · Degree</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn-primary" onclick="showPage('programmes')">View All Programmes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS PREVIEW -->
+  <section class="news-section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:0.5rem;">
+        <div>
+          <div class="section-label">Latest Updates</div>
+          <h2 class="section-title">News & Announcements</h2>
+        </div>
+        <button class="btn-outline" style="color:var(--navy);border-color:var(--navy);font-size:0.78rem;" onclick="showPage('news')">View All News</button>
+      </div>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-img">📋</div>
+          <div class="news-body">
+            <div class="news-tag">Admissions</div>
+            <h3>2026/2027 Admission Forms Now Available</h3>
+            <p>Application forms for the Basic Nursing and Midwifery programmes are available. No JAMB required. Deadline: August 2026.</p>
+            <div class="news-date">April 2026</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">🏆</div>
+          <div class="news-body">
+            <div class="news-tag">Achievement</div>
+            <h3>NAUTH Maintains Full NMCN Accreditation Status</h3>
+            <p>Following the 2024 accreditation review, the School of Nursing, NAUTH Nnewi retains its Full Accreditation from the Nursing & Midwifery Council of Nigeria.</p>
+            <div class="news-date">January 2026</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">🎓</div>
+          <div class="news-body">
+            <div class="news-tag">Events</div>
+            <h3>2025 Graduation Ceremony Celebrates 47 New Nurses</h3>
+            <p>Forty-seven students successfully completed the Basic Nursing Programme and were inducted as Registered Nurses at the annual graduation ceremony.</p>
+            <div class="news-date">December 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>About Us</span></div>
+    <h1>About the School of Nursing</h1>
+    <p>Excellence in nursing education since 1990</p>
+  </div>
+  <section style="background:var(--white);padding:5rem 2rem;">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">Our History</div>
+          <h2 class="section-title">Over Three Decades of Nursing Excellence</h2>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">The School of Nursing, NAUTH Nnewi traces its origin to 1990 when Nnamdi Azikiwe University Teaching Hospital began as a Community Hospital. Following upgrades and eventual Federal Government take-over in 1992, the hospital became NAUTH — one of Nigeria's foremost federal tertiary hospitals.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">The School of Nursing is an integral and proud part of this institution. Fully accredited by the Nursing and Midwifery Council of Nigeria (NMCN), it has trained hundreds of nurses who now serve in public and private healthcare facilities across Nigeria and internationally.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:2rem;">Located in Nnewi — the industrial hub of Anambra State — students benefit from a dynamic clinical environment, experienced faculty, and a hospital network that exposes them to diverse medical conditions and patient populations.</p>
+          <div class="about-highlights" style="grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+            <div class="highlight-item" style="flex-direction:column;text-align:center;gap:0.25rem;padding:1.2rem;">
+              <strong style="font-size:1.8rem;color:var(--gold);font-family:'Playfair Display',serif;">1990</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">Founded</span>
+            </div>
+            <div class="highlight-item" style="flex-direction:column;text-align:center;gap:0.25rem;padding:1.2rem;">
+              <strong style="font-size:1.8rem;color:var(--gold);font-family:'Playfair Display',serif;">Full</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">NMCN Accreditation</span>
+            </div>
+            <div class="highlight-item" style="flex-direction:column;text-align:center;gap:0.25rem;padding:1.2rem;">
+              <strong style="font-size:1.8rem;color:var(--gold);font-family:'Playfair Display',serif;">50</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">Admission Quota</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image" style="min-height:400px;">
+          <div class="about-image-inner">
+            <div class="icon">🏥</div>
+            <p style="font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(255,255,255,0.8);">NAUTH Nnewi</p>
+            <p style="margin-top:4px;">Anambra State, Nigeria</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--cream);padding:5rem 2rem;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label">Our Pillars</div>
+        <h2 class="section-title">Mission, Vision & Values</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
+        <div style="background:var(--white);padding:2rem;border-radius:12px;border-top:4px solid var(--gold);">
+          <div style="font-size:2rem;margin-bottom:1rem;">🎯</div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:0.75rem;">Our Mission</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">To produce highly skilled, compassionate, and ethically grounded nursing professionals who contribute meaningfully to Nigeria's healthcare system and global health outcomes.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem;border-radius:12px;border-top:4px solid var(--gold);">
+          <div style="font-size:2rem;margin-bottom:1rem;">🌟</div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:0.75rem;">Our Vision</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">To be the foremost school of nursing in Southeast Nigeria, recognised for clinical excellence, academic rigour, community impact, and the production of world-class nursing professionals.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem;border-radius:12px;border-top:4px solid var(--gold);">
+          <div style="font-size:2rem;margin-bottom:1rem;">⚖️</div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:0.75rem;">Our Values</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Compassion · Integrity · Excellence · Patient-Centred Care · Professionalism · Community Service · Continuous Learning</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PROGRAMMES PAGE ===================== -->
+<div id="page-programmes" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>Programmes</span></div>
+    <h1>Academic Programmes</h1>
+    <p>NMCN-accredited nursing and midwifery training</p>
+  </div>
+  <section style="background:var(--cream);padding:5rem 2rem;">
+    <div class="container">
+      <div style="display:grid;gap:2rem;">
+        <div style="background:var(--white);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 2fr;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <div style="background:var(--navy);padding:2.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🩺</div>
+            <h3 style="font-family:'Playfair Display',serif;color:var(--white);font-size:1.4rem;margin-bottom:0.5rem;">Basic Nursing Programme</h3>
+            <span style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">3 Years · Certificate (RN)</span>
+          </div>
+          <div style="padding:2.5rem;">
+            <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:0.9rem;">The Basic Nursing Programme is a 3-year full-time course that equips students with comprehensive theoretical and clinical knowledge to become qualified Registered Nurses (RN). Graduates are eligible to register with the NMCN and practise in any Nigerian or accredited international healthcare facility.</p>
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.75rem;font-weight:700;">Core Subject Areas</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.82rem;color:var(--muted);">
+              <span>✦ Anatomy & Physiology</span><span>✦ Pharmacology</span>
+              <span>✦ Medical-Surgical Nursing</span><span>✦ Community Health Nursing</span>
+              <span>✦ Paediatric Nursing</span><span>✦ Obstetrics & Gynaecology</span>
+              <span>✦ Psychiatric Nursing</span><span>✦ ENT Nursing</span>
+              <span>✦ Nursing Ethics & Law</span><span>✦ Clinical Practicum</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--white);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 2fr;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <div style="background:var(--deep);padding:2.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+            <div style="font-size:3rem;margin-bottom:1rem;">👶</div>
+            <h3 style="font-family:'Playfair Display',serif;color:var(--white);font-size:1.4rem;margin-bottom:0.5rem;">Basic Midwifery Programme</h3>
+            <span style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">18 Months · Post-Basic Certificate</span>
+          </div>
+          <div style="padding:2.5rem;">
+            <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:0.9rem;">The Basic Midwifery Programme prepares Registered Nurses for specialised practice in maternal and child health. Graduates earn the Registered Midwife (RM) qualification and are trained to handle antenatal, intrapartum, and postnatal care independently and as part of a healthcare team.</p>
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.75rem;font-weight:700;">Core Subject Areas</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.82rem;color:var(--muted);">
+              <span>✦ Antenatal Care</span><span>✦ Labour & Delivery Management</span>
+              <span>✦ Postnatal Care</span><span>✦ Neonatal Nursing</span>
+              <span>✦ Family Planning</span><span>✦ Safe Motherhood</span>
+              <span>✦ Obstetric Emergencies</span><span>✦ Midwifery Ethics</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--white);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 2fr;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <div style="background:#1a3050;padding:2.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🎓</div>
+            <h3 style="font-family:'Playfair Display',serif;color:var(--white);font-size:1.4rem;margin-bottom:0.5rem;">BNSc – Nnamdi Azikiwe University</h3>
+            <span style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">5 Years · Bachelor's Degree</span>
+          </div>
+          <div style="padding:2.5rem;">
+            <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:0.9rem;">The Department of Nursing Sciences at Nnamdi Azikiwe University (Nnewi Campus) — under the Faculty of Health Sciences and Technology — offers a fully accredited Bachelor of Nursing Science (BNSc) degree. This degree is for students seeking an academic and clinical pathway to nursing, combining classroom learning with hospital-based clinical experience at NAUTH.</p>
+            <p style="font-size:0.82rem;color:var(--muted);">Graduates qualify for registration with the NMCN and are eligible for postgraduate study in Nigeria and internationally, including in the UK, Canada, Australia, and the USA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ADMISSIONS PAGE ===================== -->
+<div id="page-admissions" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>Admissions</span></div>
+    <h1>Admissions</h1>
+    <p>Your journey into nursing starts here — no JAMB required</p>
+  </div>
+  <section class="admissions-section">
+    <div class="container">
+      <div class="admissions-layout">
+        <div>
+          <div class="section-label">Requirements</div>
+          <h2 class="section-title">Entry Requirements</h2>
+          <div class="req-list">
+            <div class="req-item"><div class="req-num">1</div><div class="req-text"><h4>O'Level Qualifications</h4><p>Minimum of 5 credits in WAEC/NECO/GCE including English Language, Biology, Chemistry or Physics, Mathematics, and one other relevant science subject.</p></div></div>
+            <div class="req-item"><div class="req-num">2</div><div class="req-text"><h4>Age Requirement</h4><p>Applicants must be between 17 and 35 years of age at the time of application.</p></div></div>
+            <div class="req-item"><div class="req-num">3</div><div class="req-text"><h4>Medical Fitness</h4><p>Must be certified medically fit by a licensed medical doctor. Certificate of medical fitness required at screening stage.</p></div></div>
+            <div class="req-item"><div class="req-num">4</div><div class="req-text"><h4>Written Entrance Examination</h4><p>All applicants must sit and pass the school's entrance examination. No JAMB score required.</p></div></div>
+            <div class="req-item"><div class="req-num">5</div><div class="req-text"><h4>Oral Interview</h4><p>Shortlisted candidates from the entrance examination are invited for oral interview at NAUTH Nnewi.</p></div></div>
+            <div class="req-item"><div class="req-num">6</div><div class="req-text"><h4>Midwifery (Additional)</h4><p>Applicants to the Basic Midwifery Programme must hold a valid Registered Nurse (RN) certificate from an NMCN-accredited institution.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="admission-card">
+            <h3>2026/2027 Key Dates</h3>
+            <div class="date-item"><span class="label">Forms Available</span><span class="value">June 2026</span></div>
+            <div class="date-item"><span class="label">Form Closing Date</span><span class="value">August 2026</span></div>
+            <div class="date-item"><span class="label">Entrance Examination</span><span class="value">September 2026</span></div>
+            <div class="date-item"><span class="label">Interview (Shortlisted)</span><span class="value">October 2026</span></div>
+            <div class="date-item"><span class="label">Admission List</span><span class="value">November 2026</span></div>
+            <div class="date-item"><span class="label">Resumption</span><span class="value">January 2027</span></div>
+            <div class="date-item"><span class="label">Intake Quota</span><span class="value">50 Students</span></div>
+            <div class="date-item"><span class="label">Fees (Est.)</span><span class="value">₦470,000 – ₦570,000</span></div>
+            <button class="apply-btn">Enquire About Application</button>
+          </div>
+          <div style="background:rgba(200,151,42,0.08);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:1.5rem;text-align:center;">
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.6;">📞 For admission enquiries, contact the School of Nursing office at NAUTH Nnewi or visit the hospital directly during working hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FACULTY PAGE ===================== -->
+<div id="page-faculty" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>Faculty & Staff</span></div>
+    <h1>Faculty & Staff</h1>
+    <p>Experienced nursing educators and clinical mentors</p>
+  </div>
+  <section class="faculty-section" style="padding:5rem 2rem;">
+    <div class="container">
+      <div class="section-label">Our Team</div>
+      <h2 class="section-title">Leadership & Faculty</h2>
+      <div class="faculty-grid" style="grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;">
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👩‍⚕️</div>
+          <h4>Mrs. Victoria Nduka</h4>
+          <div class="title">Principal Nursing Officer</div>
+          <div class="dept">School Administration</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Lead administrator of the School of Nursing with extensive clinical and academic experience in nursing education and management.</p>
+        </div>
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👩‍🏫</div>
+          <h4>Mrs. Ifeyinwa Okwesilieze</h4>
+          <div class="title">Senior Nursing Tutor</div>
+          <div class="dept">Clinical Nursing</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Specialises in medical-surgical nursing education and clinical supervision. Over 15 years in nursing practice and education.</p>
+        </div>
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👨‍⚕️</div>
+          <h4>Dr. (Mrs.) A. Okafor</h4>
+          <div class="title">Lecturer, Nursing Sciences</div>
+          <div class="dept">Anatomy & Physiology</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Academic lecturer responsible for foundational nursing sciences including anatomy, physiology, and pathology.</p>
+        </div>
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👩‍⚕️</div>
+          <h4>Mrs. C. Obiechina</h4>
+          <div class="title">Midwifery Tutor</div>
+          <div class="dept">Obstetrics & Midwifery</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Lead tutor for the Basic Midwifery Programme. Specialises in maternal and child health and safe motherhood practices.</p>
+        </div>
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👨‍🏫</div>
+          <h4>Mr. E. Nwachukwu</h4>
+          <div class="title">Clinical Supervisor</div>
+          <div class="dept">Paediatric & Community Health</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Oversees student clinical placements within NAUTH and coordinates community health outreach programmes.</p>
+        </div>
+        <div class="faculty-card" style="background:var(--cream);border-radius:12px;padding:2rem;">
+          <div class="faculty-avatar">👩‍💼</div>
+          <h4>Mrs. P. Aneke</h4>
+          <div class="title">Administrative Officer</div>
+          <div class="dept">Student Affairs & Records</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">Manages student admissions, records, academic schedules, and liaison between the school and NAUTH administration.</p>
+        </div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:2rem;margin-top:3rem;text-align:center;">
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.7;">Our faculty are supported by specialist consultants and clinical staff across all departments of NAUTH Nnewi — giving students access to multidisciplinary healthcare professionals during their clinical rotations.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== NEWS PAGE ===================== -->
+<div id="page-news" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>News & Events</span></div>
+    <h1>News & Events</h1>
+    <p>Stay informed with the latest updates from the school</p>
+  </div>
+  <section class="news-section" style="padding:5rem 2rem;">
+    <div class="container">
+      <div class="news-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">📋</div>
+          <div class="news-body">
+            <div class="news-tag">Admissions</div>
+            <h3>2026/2027 Admission Forms Now Available</h3>
+            <p>Application forms for the Basic Nursing and Basic Midwifery Programmes are now available at the School of Nursing office, NAUTH Nnewi. Forms will be available from June 2026. No JAMB required. Interested applicants are advised to visit the hospital in person or contact the admissions office directly.</p>
+            <div class="news-date">April 2026</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">🏆</div>
+          <div class="news-body">
+            <div class="news-tag">Accreditation</div>
+            <h3>School Retains Full NMCN Accreditation Following 2024 Review</h3>
+            <p>Following the Nursing and Midwifery Council of Nigeria's accreditation inspection, the School of Nursing, NAUTH Nnewi has retained its Full Accreditation status. The NMCN commended the school's clinical training infrastructure and faculty competence. Admission quota remains at 50 students per session.</p>
+            <div class="news-date">January 2026</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">🎓</div>
+          <div class="news-body">
+            <div class="news-tag">Graduation</div>
+            <h3>2025 Graduation Ceremony: 47 New Nurses Inducted</h3>
+            <p>The School held its annual graduation ceremony in December 2025, inducting 47 students as Registered Nurses. The Chief Medical Director of NAUTH delivered the keynote address, urging graduates to uphold the ethics of the nursing profession and serve with dedication.</p>
+            <div class="news-date">December 2025</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">🩺</div>
+          <div class="news-body">
+            <div class="news-tag">Community Health</div>
+            <h3>Students Lead Free Health Screening in Nnewi Communities</h3>
+            <p>Final-year nursing students in partnership with NAUTH conducted a free health screening exercise across Nnewi North and South communities. Services included blood pressure checks, blood sugar testing, HIV counselling, and health education. Over 300 residents benefited from the outreach.</p>
+            <div class="news-date">October 2025</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">📚</div>
+          <div class="news-body">
+            <div class="news-tag">Academic</div>
+            <h3>New Clinical Skills Laboratory Commissioned at NAUTH</h3>
+            <p>NAUTH's newly refurbished Clinical Skills Laboratory is now available to nursing students. The facility is equipped with mannequins, simulation equipment, and modern nursing training tools that enable students to practise procedures before entering live clinical environments.</p>
+            <div class="news-date">July 2025</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="height:200px;font-size:3rem;">🌍</div>
+          <div class="news-body">
+            <div class="news-tag">Alumni</div>
+            <h3>NAUTH Nursing Alumni Now Practising in UK, Canada & USA</h3>
+            <p>The school celebrates its growing diaspora of alumni successfully registered and practising as nurses and midwives in the United Kingdom, Canada, and the United States. The school's alumni association continues to provide mentorship and guidance to current students interested in global nursing pathways.</p>
+            <div class="news-date">May 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><span>Contact Us</span></div>
+    <h1>Contact Us</h1>
+    <p>Get in touch with the School of Nursing, NAUTH Nnewi</p>
+  </div>
+  <section class="contact-section" style="padding:5rem 2rem;">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label">Find Us</div>
+          <h2 class="section-title light">We're Here to Help</h2>
+          <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.7;margin-bottom:0.5rem;">Whether you're an aspiring student, a parent, a healthcare partner, or a journalist — our office is open to assist you. Please reach out through any of the channels below.</p>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-icon">📍</div>
+              <div><h4>Address</h4><p>School of Nursing, Nnamdi Azikiwe University Teaching Hospital (NAUTH), Nnewi, Anambra State, Nigeria.</p></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">🕐</div>
+              <div><h4>Office Hours</h4><p>Monday – Friday: 8:00 AM – 4:00 PM<br>Saturday: 9:00 AM – 1:00 PM<br>Sunday: Closed</p></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">📞</div>
+              <div><h4>Telephone</h4><p>Contact NAUTH main hospital line for School of Nursing enquiries.</p></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">🌐</div>
+              <div><h4>NAUTH Website</h4><p>www.nauthnnewi.org.ng</p></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">🏛️</div>
+              <div><h4>Regulatory Body</h4><p>Nursing & Midwifery Council of Nigeria (NMCN)<br>www.nmcn.gov.ng</p></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="e.g. Chioma"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="e.g. Okafor"></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="yourname@email.com"></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 ..."></div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select>
+                <option>Admissions Enquiry</option>
+                <option>Programme Information</option>
+                <option>Student Affairs</option>
+                <option>Partnership / Collaboration</option>
+                <option>Media Enquiry</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Your Message</label><textarea placeholder="Write your message here..."></textarea></div>
+            <button class="apply-btn" onclick="alert('Thank you for your message. We will be in touch shortly.')">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>School of Nursing – NAUTH Nnewi</h3>
+      <p>An integral part of Nnamdi Azikiwe University Teaching Hospital, producing compassionate and competent nurses for Nigeria and the world since 1990.</p>
+      <p style="margin-top:1rem;color:var(--gold);font-size:0.78rem;">Fully Accredited · NMCN · Nnewi, Anambra State</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('programmes')">Programmes</a></li>
+        <li><a href="#" onclick="showPage('admissions')">Admissions</a></li>
+        <li><a href="#" onclick="showPage('faculty')">Faculty</a></li>
+        <li><a href="#" onclick="showPage('news')">News</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="#">Basic Nursing (RN)</a></li>
+        <li><a href="#">Basic Midwifery (RM)</a></li>
+        <li><a href="#">BNSc – NAU</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>External Links</h4>
+      <ul>
+        <li><a href="https://www.nauthnnewi.org.ng" target="_blank">NAUTH Official Site</a></li>
+        <li><a href="https://nmcn.gov.ng" target="_blank">NMCN Nigeria</a></li>
+        <li><a href="https://unizik.edu.ng" target="_blank">Nnamdi Azikiwe University</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 School of Nursing, NAUTH Nnewi. All rights reserved.</p>
+    <span class="nmcn">NMCN Fully Accredited Institution</span>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

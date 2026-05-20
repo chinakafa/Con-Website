@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>College of Nursing — NAUTH Nnewi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0f2557;
+  --navy-deep:#091a3e;
+  --teal:#0a7c7f;
+  --teal-light:#0d9ea2;
+  --gold:#c8892e;
+  --gold-light:#e8a83e;
+  --cream:#f8f4ee;
+  --white:#ffffff;
+  --gray:#64748b;
+  --light:#f1f5f9;
+  --border:#e2e8f0;
+  --text:#1e293b;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--navy-deep);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(9,26,62,0.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,137,46,0.25);
+  transition:all .3s ease;
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;height:72px;
+}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.nav-logo{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--navy));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--white);
+  border:2px solid var(--gold);flex-shrink:0;
+}
+.nav-title{display:flex;flex-direction:column;}
+.nav-title span:first-child{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;}
+.nav-title span:last-child{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.04em;}
+.nav-links{display:flex;align-items:center;gap:2rem;}
+.nav-links a{
+  color:rgba(255,255,255,.8);text-decoration:none;font-size:13.5px;font-weight:500;
+  letter-spacing:.04em;text-transform:uppercase;transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transition:transform .2s;transform-origin:left;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:var(--gold);color:var(--navy-deep)!important;
+  padding:10px 22px!important;border-radius:4px;font-weight:700!important;
+  transition:background .2s,transform .2s!important;
+}
+.nav-cta:hover{background:var(--gold-light)!important;transform:translateY(-1px)!important;}
+.nav-cta::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;}
+
+/* HERO */
+#home{
+  min-height:100vh;position:relative;overflow:hidden;
+  background:var(--navy-deep);
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(10,124,127,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(200,137,46,.08) 0%, transparent 50%),
+    linear-gradient(135deg, #091a3e 0%, #0f2557 50%, #091a3e 100%);
+}
+.hero-pattern{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:36px 36px;
+}
+.hero-accent{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;border-radius:50%;
+  border:1px solid rgba(200,137,46,.12);
+}
+.hero-accent::before{
+  content:'';position:absolute;inset:40px;border-radius:50%;
+  border:1px solid rgba(10,124,127,.15);
+}
+.hero-accent::after{
+  content:'';position:absolute;inset:100px;border-radius:50%;
+  border:1px solid rgba(200,137,46,.08);
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;padding:8rem 2rem 4rem;
+  position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,137,46,.15);border:1px solid rgba(200,137,46,.3);
+  color:var(--gold-light);font-size:12px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;padding:8px 16px;border-radius:2px;margin-bottom:1.5rem;
+}
+.hero-badge span{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{
+  font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:900;color:var(--white);line-height:1.1;margin-bottom:1.2rem;
+}
+.hero-h1 em{color:var(--teal-light);font-style:italic;}
+.hero-sub{
+  font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.75;
+  margin-bottom:2rem;max-width:480px;
+}
+.hero-motto{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:1.1rem;color:var(--gold);margin-bottom:2.5rem;
+  padding-left:1.2rem;border-left:3px solid var(--gold);
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--gold);color:var(--navy-deep);
+  padding:14px 32px;font-size:14px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;border-radius:3px;cursor:pointer;border:none;
+  text-decoration:none;display:inline-block;transition:all .25s;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,137,46,.35);}
+.btn-outline{
+  background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.3);
+  padding:14px 32px;font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;
+}
+.btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.07);}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;
+  background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;margin-top:2.5rem;
+}
+.stat{background:rgba(9,26,62,.6);padding:1.5rem;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+.hero-right{position:relative;}
+.hero-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;overflow:hidden;
+}
+.hero-card-header{
+  background:linear-gradient(135deg,var(--teal),rgba(10,124,127,.6));
+  padding:2rem;text-align:center;
+}
+.hero-card-icon{font-size:3rem;margin-bottom:.5rem;}
+.hero-card-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);font-weight:700;}
+.hero-card-sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px;}
+.hero-card-body{padding:1.5rem;}
+.alert-banner{
+  background:rgba(200,137,46,.12);border:1px solid rgba(200,137,46,.3);
+  border-radius:6px;padding:1rem 1.2rem;margin-bottom:1.2rem;
+}
+.alert-label{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;}
+.alert-text{font-size:14px;color:rgba(255,255,255,.85);margin-top:4px;font-weight:500;}
+.quick-info{display:flex;flex-direction:column;gap:.8rem;}
+.qi{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.qi-label{font-size:12px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;}
+.qi-val{font-size:13px;color:rgba(255,255,255,.85);font-weight:600;text-align:right;}
+
+/* SECTION BASE */
+section{padding:5rem 0;}
+.container{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.section-label{
+  font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.8rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:1rem;
+}
+.section-sub{font-size:1rem;color:var(--gray);line-height:1.75;max-width:620px;}
+.section-head{margin-bottom:3.5rem;}
+.section-head.center{text-align:center;}
+.section-head.center .section-sub{margin:0 auto;}
+
+/* TICKER */
+.ticker-wrap{background:var(--gold);padding:.7rem 0;overflow:hidden;}
+.ticker{display:flex;gap:4rem;animation:ticker 28s linear infinite;white-space:nowrap;}
+.ticker span{font-size:12.5px;font-weight:700;color:var(--navy-deep);letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;}
+.ticker span::before{content:"◆  ";color:var(--navy);}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ABOUT */
+#about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-visual{position:relative;}
+.about-img-main{
+  width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy),var(--teal));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:5rem;position:relative;overflow:hidden;
+}
+.about-img-main::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(10,124,127,.4),rgba(15,37,87,.8));
+}
+.about-img-text{position:relative;z-index:1;text-align:center;}
+.about-img-text h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white);margin-top:1rem;}
+.about-img-text p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:.3rem;}
+.about-badge-float{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--gold);color:var(--navy-deep);
+  padding:1.2rem 1.5rem;border-radius:6px;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;
+  text-align:center;box-shadow:0 8px 24px rgba(200,137,46,.35);
+}
+.about-badge-float span{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;margin-top:2px;}
+.about-content h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.5vw,2.4rem);font-weight:900;color:var(--navy);margin-bottom:1.2rem;line-height:1.25;}
+.about-content p{color:var(--gray);line-height:1.8;margin-bottom:1rem;font-size:.95rem;}
+.about-history{
+  background:var(--white);border-left:4px solid var(--teal);
+  padding:1.2rem 1.5rem;border-radius:0 6px 6px 0;margin:1.5rem 0;
+}
+.about-history p{margin:0;font-style:italic;color:var(--navy);font-size:.9rem;}
+.about-grid-mini{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.about-mini{background:var(--white);border-radius:6px;padding:1.2rem;border:1px solid var(--border);}
+.about-mini-icon{font-size:1.4rem;margin-bottom:.5rem;}
+.about-mini h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+.about-mini p{font-size:.8rem;color:var(--gray);line-height:1.5;}
+
+/* PROGRAMS */
+#programs{background:var(--white);}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.program-card{
+  border:1.5px solid var(--border);border-radius:10px;overflow:hidden;
+  transition:all .3s ease;cursor:pointer;
+}
+.program-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(15,37,87,.12);border-color:var(--teal);}
+.program-card-top{padding:2rem;background:var(--navy);}
+.program-card:nth-child(2) .program-card-top{background:var(--teal);}
+.program-card:nth-child(3) .program-card-top{background:linear-gradient(135deg,var(--navy),var(--teal));}
+.program-icon{font-size:2.2rem;margin-bottom:1rem;}
+.program-tag{
+  display:inline-block;background:rgba(255,255,255,.15);
+  color:rgba(255,255,255,.85);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-bottom:.8rem;
+}
+.program-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);font-weight:700;line-height:1.3;}
+.program-card-body{padding:1.5rem;}
+.program-desc{font-size:.875rem;color:var(--gray);line-height:1.7;margin-bottom:1.2rem;}
+.program-meta{display:flex;flex-direction:column;gap:.5rem;}
+.pm{display:flex;align-items:center;gap:.6rem;font-size:.8rem;}
+.pm-icon{width:20px;height:20px;background:var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;}
+.pm span:last-child{color:var(--text);font-weight:500;}
+.program-card-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.program-price{font-size:.8rem;color:var(--gray);}
+.program-price strong{color:var(--navy);font-size:.9rem;}
+.link-arrow{font-size:12px;font-weight:700;color:var(--teal);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;}
+.link-arrow:hover{color:var(--navy);}
+
+/* ADMISSIONS */
+#admissions{background:var(--navy-deep);position:relative;overflow:hidden;}
+#admissions::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 30% 50%, rgba(10,124,127,.12) 0%, transparent 60%);
+}
+.admissions-inner{position:relative;z-index:1;}
+.admissions-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.adm-steps{display:flex;flex-direction:column;gap:0;}
+.adm-step{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.adm-step:last-child{border-bottom:none;}
+.step-num{
+  width:40px;height:40px;border-radius:50%;background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:.9rem;color:var(--white);
+  flex-shrink:0;margin-top:2px;
+}
+.step-content h4{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.step-content p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.65;}
+.adm-panel{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;overflow:hidden;position:sticky;top:100px;
+}
+.adm-panel-head{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  padding:2rem;text-align:center;
+}
+.adm-panel-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy-deep);font-weight:900;}
+.adm-panel-head p{font-size:.85rem;color:rgba(9,26,62,.7);margin-top:.4rem;}
+.adm-panel-body{padding:2rem;}
+.req-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem;}
+.req-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem;}
+.req-item{display:flex;align-items:flex-start;gap:.7rem;font-size:.875rem;color:rgba(255,255,255,.75);}
+.req-check{
+  width:18px;height:18px;border-radius:50%;background:rgba(10,124,127,.3);
+  border:1px solid var(--teal);display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;color:var(--teal-light);flex-shrink:0;margin-top:2px;
+}
+.adm-deadline{
+  background:rgba(200,137,46,.12);border:1px solid rgba(200,137,46,.25);
+  border-radius:6px;padding:1rem;margin-bottom:1.5rem;text-align:center;
+}
+.adm-deadline p{font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.adm-deadline h4{font-size:1.1rem;color:var(--white);font-weight:700;margin-top:.3rem;}
+.btn-full{width:100%;text-align:center;padding:14px;border-radius:4px;}
+.adm-contact{margin-top:1.2rem;text-align:center;font-size:.8rem;color:rgba(255,255,255,.4);}
+.adm-contact a{color:var(--teal-light);text-decoration:none;}
+
+/* CLINICAL */
+#clinical{background:var(--light);}
+.clinical-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.clinical-card{
+  background:var(--white);border-radius:8px;padding:1.5rem;
+  border:1px solid var(--border);transition:all .25s;
+  border-top:3px solid transparent;
+}
+.clinical-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.07);border-top-color:var(--teal);}
+.clinical-icon{font-size:2rem;margin-bottom:1rem;}
+.clinical-card h4{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.5rem;}
+.clinical-card p{font-size:.8rem;color:var(--gray);line-height:1.6;}
+.clinical-weeks{
+  display:inline-block;margin-top:.8rem;background:var(--light);
+  color:var(--teal);font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:20px;letter-spacing:.05em;
+}
+.clinical-cta{
+  margin-top:3rem;background:var(--white);border-radius:10px;
+  border:1px solid var(--border);padding:2.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+}
+.clinical-cta-text h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:.5rem;}
+.clinical-cta-text p{font-size:.9rem;color:var(--gray);}
+
+/* NEWS */
+#news{background:var(--white);}
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:2rem;}
+.news-featured{
+  border-radius:10px;overflow:hidden;border:1px solid var(--border);cursor:pointer;
+  transition:box-shadow .25s;
+}
+.news-featured:hover{box-shadow:0 12px 36px rgba(0,0,0,.1);}
+.news-featured-img{
+  height:280px;background:linear-gradient(135deg,var(--navy),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:4rem;
+  position:relative;overflow:hidden;
+}
+.news-featured-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(9,26,62,.8) 0%, transparent 50%);
+}
+.news-featured-label{
+  position:absolute;bottom:1.5rem;left:1.5rem;z-index:1;
+  background:var(--gold);color:var(--navy-deep);font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;border-radius:2px;
+}
+.news-featured-body{padding:1.5rem;}
+.news-featured-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:.6rem;font-weight:700;}
+.news-featured-body p{font-size:.85rem;color:var(--gray);line-height:1.7;}
+.news-meta{display:flex;gap:1rem;margin-top:.8rem;font-size:.75rem;color:rgba(100,116,139,.7);}
+.news-sidebar{display:flex;flex-direction:column;gap:1rem;}
+.news-item{
+  display:flex;gap:1rem;padding:1rem;border-radius:8px;
+  border:1px solid var(--border);cursor:pointer;transition:all .2s;
+}
+.news-item:hover{background:var(--light);border-color:var(--teal);}
+.news-item-img{
+  width:70px;height:70px;border-radius:6px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal),var(--navy));
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.news-item-content h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;line-height:1.4;}
+.news-item-content p{font-size:.75rem;color:var(--gray);}
+
+/* GALLERY */
+#gallery{background:var(--navy);}
+.gallery-head .section-title{color:var(--white);}
+.gallery-head .section-label{color:var(--teal-light);}
+.gallery-head .section-sub{color:rgba(255,255,255,.55);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:.8rem;}
+.gallery-item{
+  border-radius:6px;overflow:hidden;cursor:pointer;position:relative;
+  transition:transform .25s;
+}
+.gallery-item:hover{transform:scale(1.02);}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item.wide{grid-column:span 2;}
+.gallery-img{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+}
+.g1{background:linear-gradient(135deg,#1a5276,#0a7c7f);}
+.g2{background:linear-gradient(135deg,#0f2557,#1a5276);}
+.g3{background:linear-gradient(135deg,#0a7c7f,#0d9ea2);}
+.g4{background:linear-gradient(135deg,#7d6608,#c8892e);}
+.g5{background:linear-gradient(135deg,#0f2557,#0a7c7f);}
+.g6{background:linear-gradient(135deg,#117a65,#0a7c7f);}
+.g7{background:linear-gradient(135deg,#1a5276,#0f2557);}
+.g8{background:linear-gradient(135deg,#c8892e,#7d6608);}
+.gallery-overlay{
+  position:absolute;inset:0;background:rgba(9,26,62,.7);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .25s;
+}
+.gallery-overlay span{font-size:.8rem;font-weight:700;color:var(--white);letter-spacing:.05em;text-transform:uppercase;}
+
+/* CONTACT */
+#contact{background:var(--cream);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+.contact-card{background:var(--white);border-radius:8px;padding:1.5rem;border:1px solid var(--border);display:flex;gap:1rem;}
+.contact-card-icon{
+  width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--navy));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.contact-card-text h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+.contact-card-text p,.contact-card-text a{font-size:.85rem;color:var(--gray);text-decoration:none;}
+.contact-card-text a:hover{color:var(--teal);}
+.contact-form{background:var(--white);border-radius:10px;padding:2.5rem;border:1px solid var(--border);}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:.4rem;}
+.contact-form>p{font-size:.9rem;color:var(--gray);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.05em;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:4px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);
+  background:var(--light);transition:border-color .2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal);background:var(--white);}
+.form-group textarea{height:110px;resize:none;}
+.form-success{
+  display:none;background:#d1fae5;border:1px solid #6ee7b7;border-radius:6px;
+  padding:1rem 1.2rem;margin-top:1rem;font-size:.9rem;color:#065f46;font-weight:500;
+}
+
+/* FOOTER */
+footer{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.06);}
+.footer-main{max-width:1280px;margin:0 auto;padding:4rem 2rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;}
+.footer-brand .nav-brand{margin-bottom:1rem;display:inline-flex;}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:280px;}
+.footer-col h4{font-size:.8rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.2rem;}
+.footer-col a{display:block;font-size:.85rem;color:rgba(255,255,255,.45);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.footer-col a:hover{color:rgba(255,255,255,.85);}
+.footer-bottom{
+  max-width:1280px;margin:0 auto;padding:1.5rem 2rem;
+  border-top:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.3);}
+.social-links{display:flex;gap:.8rem;}
+.social-link{
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  text-decoration:none;color:rgba(255,255,255,.5);transition:all .2s;
+}
+.social-link:hover{background:var(--teal);border-color:var(--teal);color:var(--white);}
+
+/* MOBILE NAV */
+.mobile-menu{
+  display:none;position:fixed;top:72px;left:0;right:0;z-index:999;
+  background:rgba(9,26,62,.98);backdrop-filter:blur(12px);
+  padding:1.5rem 2rem;flex-direction:column;gap:1rem;
+  border-bottom:1px solid rgba(200,137,46,.2);
+}
+.mobile-menu a{
+  color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;font-weight:500;
+  padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;
+  align-items:center;justify-content:center;padding:2rem;
+}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--white);border-radius:12px;max-width:540px;width:100%;overflow:hidden;animation:modalIn .3s ease;}
+@keyframes modalIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{background:var(--navy);padding:2rem;display:flex;justify-content:space-between;align-items:flex-start;}
+.modal-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);font-weight:700;}
+.modal-head p{font-size:.85rem;color:rgba(255,255,255,.55);margin-top:.3rem;}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.5);font-size:1.2rem;cursor:pointer;padding:4px;line-height:1;}
+.modal-body{padding:2rem;}
+.modal-body p{font-size:.9rem;color:var(--gray);line-height:1.7;margin-bottom:1rem;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;}
+.modal-tag{background:var(--light);color:var(--navy);font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:20px;}
+.modal-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.modal-table td{padding:.6rem .8rem;border-bottom:1px solid var(--border);}
+.modal-table td:first-child{color:var(--gray);width:40%;}
+.modal-table td:last-child{font-weight:600;color:var(--navy);}
+.modal-footer{padding:1.5rem 2rem;background:var(--light);display:flex;gap:1rem;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .about-grid,.admissions-grid,.contact-grid{grid-template-columns:1fr;}
+  .programs-grid{grid-template-columns:1fr 1fr;}
+  .clinical-grid{grid-template-columns:1fr 1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .programs-grid{grid-template-columns:1fr;}
+  .clinical-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;}
+  .clinical-cta{flex-direction:column;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px;}
+  .gallery-item.wide{grid-column:span 1;}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand" onclick="scrollTo('home')">
+      <div class="nav-logo">N</div>
+      <div class="nav-title">
+        <span>College of Nursing</span>
+        <span>NAUTH · Nnewi, Anambra State</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#clinical">Clinical</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+      <a href="#admissions" class="nav-cta">Apply Now</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#programs" onclick="closeMenu()">Programs</a>
+  <a href="#admissions" onclick="closeMenu()">Admissions</a>
+  <a href="#clinical" onclick="closeMenu()">Clinical Training</a>
+  <a href="#news" onclick="closeMenu()">News & Events</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span></span> 2026/2027 Academic Session Now Open</div>
+      <h1 class="hero-h1">College of Nursing<br/><em>NAUTH, Nnewi</em></h1>
+      <p class="hero-sub">A federal centre of excellence in nursing education, clinical training, and healthcare leadership — producing Nigeria's finest nursing professionals since 1992.</p>
+      <p class="hero-motto">"Excellence in Nursing Education"</p>
+      <div class="hero-btns">
+        <a href="#admissions" class="btn-primary">Apply for 2026/2027</a>
+        <a href="#programs" class="btn-outline">Explore Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">60+</div><div class="stat-lbl">Students Per Year</div></div>
+        <div class="stat"><div class="stat-num">33</div><div class="stat-lbl">Clinical Weeks</div></div>
+        <div class="stat"><div class="stat-num">2018</div><div class="stat-lbl">Full Accreditation</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon">🏥</div>
+          <div class="hero-card-title">Nnamdi Azikiwe University Teaching Hospital</div>
+          <div class="hero-card-sub">Federal Teaching Hospital · Nnewi, Anambra State</div>
+        </div>
+        <div class="hero-card-body">
+          <div class="alert-banner">
+            <div class="alert-label">🔔 Admission Update</div>
+            <div class="alert-text">2026/2027 admission forms are now available. Entrance exam details to be announced.</div>
+          </div>
+          <div class="quick-info">
+            <div class="qi"><span class="qi-label">Programme</span><span class="qi-val">General Nursing (3 Years)</span></div>
+            <div class="qi"><span class="qi-label">Form Fee</span><span class="qi-val">₦15,000</span></div>
+            <div class="qi"><span class="qi-label">Entry Requirement</span><span class="qi-val">5 Credits — WAEC/NECO</span></div>
+            <div class="qi"><span class="qi-label">Admission Quota</span><span class="qi-val">60 Students</span></div>
+            <div class="qi"><span class="qi-label">Location</span><span class="qi-val">New Oba-Nnewi Road, Nnewi</span></div>
+            <div class="qi"><span class="qi-label">Accreditation</span><span class="qi-val">Fully Accredited (Jan 2018)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span>2026/2027 Admissions Open</span>
+    <span>3-Year General Nursing Programme</span>
+    <span>Post-Basic Nursing Available</span>
+    <span>Fully Accredited Since 2018</span>
+    <span>NAUTH — Federal Teaching Hospital</span>
+    <span>Excellence in Nursing Education</span>
+    <span>Entrance Exam Dates TBA</span>
+    <span>Apply at School of Nursing Office, NAUTH Nnewi</span>
+    <span>2026/2027 Admissions Open</span>
+    <span>3-Year General Nursing Programme</span>
+    <span>Post-Basic Nursing Available</span>
+    <span>Fully Accredited Since 2018</span>
+    <span>NAUTH — Federal Teaching Hospital</span>
+    <span>Excellence in Nursing Education</span>
+    <span>Entrance Exam Dates TBA</span>
+    <span>Apply at School of Nursing Office, NAUTH Nnewi</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-main">
+          🏛️
+          <div class="about-img-text">
+            <h3>NAUTH Campus, Nnewi</h3>
+            <p>New Oba-Nnewi Road, Anambra State</p>
+          </div>
+        </div>
+        <div class="about-badge-float">
+          Since 1992<br/>
+          <span>Federal Accreditation</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">About Us</div>
+        <h2>Nursing Excellence at the Heart of Federal Healthcare</h2>
+        <div class="about-history">
+          <p>The School of Nursing is an integral part of Nnamdi Azikiwe University Teaching Hospital, Nnewi — which began as a Community Hospital, became a General Hospital in 1990, was upgraded to ASUTECH Teaching Hospital, and taken over by the Federal Government in 1992.</p>
+        </div>
+        <p>Our school trains the next generation of professional nurses within a world-class federal teaching hospital, giving students unparalleled access to diverse clinical environments, specialist wards, and experienced faculty from day one.</p>
+        <p>Fully accredited by the Nursing and Midwifery Council of Nigeria since January 2018, we combine rigorous academic instruction with intensive clinical postings across NAUTH's comprehensive wards and departments.</p>
+        <div class="about-grid-mini">
+          <div class="about-mini">
+            <div class="about-mini-icon">🎓</div>
+            <h4>Academic Excellence</h4>
+            <p>Rigorous curriculum aligned with national nursing standards and international best practices.</p>
+          </div>
+          <div class="about-mini">
+            <div class="about-mini-icon">🏥</div>
+            <h4>Clinical Depth</h4>
+            <p>33 weeks of hands-on clinical posting across all major hospital departments.</p>
+          </div>
+          <div class="about-mini">
+            <div class="about-mini-icon">✅</div>
+            <h4>Fully Accredited</h4>
+            <p>NMCN full accreditation since January 2018 with an annual intake quota of 60 students.</p>
+          </div>
+          <div class="about-mini">
+            <div class="about-mini-icon">🌍</div>
+            <h4>Federal Standard</h4>
+            <p>Backed by a Federal Teaching Hospital's resources, staffing, and infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-label">Academic Programmes</div>
+      <h2 class="section-title">Programmes We Offer</h2>
+      <p class="section-sub">Choose a pathway that aligns with your nursing career goals. All programmes are delivered within NAUTH's federal hospital environment.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card" onclick="openModal('general')">
+        <div class="program-card-top">
+          <div class="program-icon">🩺</div>
+          <div class="program-tag">Most Popular</div>
+          <div class="program-name">General Nursing Programme (RN)</div>
+        </div>
+        <div class="program-card-body">
+          <p class="program-desc">A comprehensive three-year training programme producing registered nurses with full clinical competency across all major nursing disciplines.</p>
+          <div class="program-meta">
+            <div class="pm"><div class="pm-icon">⏱</div><span>Duration:</span><span>3 Years</span></div>
+            <div class="pm"><div class="pm-icon">📋</div><span>Requirement:</span><span>5 Credits WAEC/NECO</span></div>
+            <div class="pm"><div class="pm-icon">👩‍⚕️</div><span>Qualification:</span><span>RN Certificate</span></div>
+            <div class="pm"><div class="pm-icon">📍</div><span>Mode:</span><span>Full-time, Residential</span></div>
+          </div>
+        </div>
+        <div class="program-card-footer">
+          <div class="program-price">Form Fee: <strong>₦15,000</strong></div>
+          <a class="link-arrow" onclick="openModal('general');return false;">Learn More →</a>
+        </div>
+      </div>
+      <div class="program-card" onclick="openModal('postbasic')">
+        <div class="program-card-top">
+          <div class="program-icon">🔬</div>
+          <div class="program-tag">For Qualified Nurses</div>
+          <div class="program-name">Post-Basic Nursing Programme</div>
+        </div>
+        <div class="program-card-body">
+          <p class="program-desc">A two-year specialist programme for qualified nurses seeking advanced expertise in specific clinical nursing disciplines.</p>
+          <div class="program-meta">
+            <div class="pm"><div class="pm-icon">⏱</div><span>Duration:</span><span>2 Years</span></div>
+            <div class="pm"><div class="pm-icon">📋</div><span>Requirement:</span><span>RN Certificate + Experience</span></div>
+            <div class="pm"><div class="pm-icon">👩‍⚕️</div><span>Specialisations:</span><span>Multiple Tracks</span></div>
+            <div class="pm"><div class="pm-icon">📍</div><span>Mode:</span><span>Full-time</span></div>
+          </div>
+        </div>
+        <div class="program-card-footer">
+          <div class="program-price">Enquire at <strong>School Office</strong></div>
+          <a class="link-arrow" onclick="openModal('postbasic');return false;">Learn More →</a>
+        </div>
+      </div>
+      <div class="program-card" onclick="openModal('midwifery')">
+        <div class="program-card-top">
+          <div class="program-icon">👶</div>
+          <div class="program-tag">Currently Open</div>
+          <div class="program-name">Midwifery Programme (RM)</div>
+        </div>
+        <div class="program-card-body">
+          <p class="program-desc">Specialist training in midwifery care, maternal health, obstetrics, and neonatal nursing within NAUTH's Obstetrics & Gynaecology department.</p>
+          <div class="program-meta">
+            <div class="pm"><div class="pm-icon">⏱</div><span>Duration:</span><span>18 Months</span></div>
+            <div class="pm"><div class="pm-icon">📋</div><span>Requirement:</span><span>Active RN Registration</span></div>
+            <div class="pm"><div class="pm-icon">👩‍⚕️</div><span>Qualification:</span><span>RM Certificate</span></div>
+            <div class="pm"><div class="pm-icon">📍</div><span>Status:</span><span>Form Currently on Sale</span></div>
+          </div>
+        </div>
+        <div class="program-card-footer">
+          <div class="program-price">Visit <strong>School Office</strong></div>
+          <a class="link-arrow" onclick="openModal('midwifery');return false;">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+  <div class="container admissions-inner">
+    <div class="section-head">
+      <div class="section-label" style="color:var(--teal-light);">Admissions 2026/2027</div>
+      <h2 class="section-title" style="color:var(--white);">How to Apply</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);">Follow these steps to secure your place in the School of Nursing, NAUTH Nnewi for the upcoming academic session.</p>
+    </div>
+    <div class="admissions-grid">
+      <div class="adm-steps">
+        <div class="adm-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Generate Remita / Payment Reference</h4>
+            <p>Visit the School of Nursing, NAUTH Nnewi to generate a Remita number for your application fee payment. The form fee is set annually by Hospital Management.</p>
+          </div>
+        </div>
+        <div class="adm-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Pay Application Fee at the Bank</h4>
+            <p>Proceed to First Bank or any Nigerian commercial bank with your generated Remita number and pay the form fee (₦15,000 for General Nursing). Retain your payment receipt.</p>
+          </div>
+        </div>
+        <div class="adm-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Exchange Teller for Hospital Receipt</h4>
+            <p>Return to the NAUTH Accounts Department with your bank teller/receipt to obtain an official Hospital Receipt. Attach one passport photograph to the original receipt and make a photocopy.</p>
+          </div>
+        </div>
+        <div class="adm-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Collect & Complete the Admission Form</h4>
+            <p>Visit the School of Nursing with your Hospital Receipt to collect the official admission form. Fill it out carefully and completely.</p>
+          </div>
+        </div>
+        <div class="adm-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Submit Completed Form with Credentials</h4>
+            <p>Return the completed form to the School of Nursing with all required documents: four passport photographs, academic certificates (O'Level), birth certificate, and LGA of origin certificate.</p>
+          </div>
+        </div>
+        <div class="adm-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Sit the Entrance Examination</h4>
+            <p>Qualified applicants will be invited to write the entrance examination at NAUTH, Nnewi. Bring pencil, eraser, pen, ruler, and your original receipt with passport photograph. Examination is typically held in July/August.</p>
+          </div>
+        </div>
+      </div>
+      <div class="adm-panel">
+        <div class="adm-panel-head">
+          <h3>Entry Requirements</h3>
+          <p>General Nursing Programme (3 Years)</p>
+        </div>
+        <div class="adm-panel-body">
+          <div class="req-title">Academic Requirements</div>
+          <div class="req-list">
+            <div class="req-item"><div class="req-check">✓</div><span>Minimum 5 credits — WAEC or NECO (not more than 2 sittings)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>English Language (Credit)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Mathematics (Credit)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Biology (Credit)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Chemistry (Credit)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Physics (Credit)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>WAEC and NECO results may be combined</span></div>
+          </div>
+          <div class="req-title">Documents Required</div>
+          <div class="req-list">
+            <div class="req-item"><div class="req-check">✓</div><span>4 recent passport photographs</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Original O'Level certificate(s)</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Birth certificate / age declaration</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>LGA / State of Origin certificate</span></div>
+            <div class="req-item"><div class="req-check">✓</div><span>Handwritten application letter to the Principal</span></div>
+          </div>
+          <div class="adm-deadline">
+            <p>📅 Form Sales Period</p>
+            <h4>January — April (Annually)</h4>
+          </div>
+          <a href="#contact" class="btn-primary btn-full">Enquire About Admission</a>
+          <p class="adm-contact">Call us: <a href="tel:08069027868">08069027868</a> · <a href="tel:08035681243">08035681243</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICAL -->
+<section id="clinical">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-label">Clinical Training</div>
+      <h2 class="section-title">33 Weeks of Real-World Clinical Experience</h2>
+      <p class="section-sub">Students receive hands-on clinical postings across every major department of NAUTH — Nigeria's foremost federal teaching hospital.</p>
+    </div>
+    <div class="clinical-grid">
+      <div class="clinical-card">
+        <div class="clinical-icon">🫀</div>
+        <h4>Medical / Surgical Unit</h4>
+        <p>Comprehensive exposure to adult medicine and surgical nursing across NAUTH's medical and surgical wards, including the Paediatric Extension Ward.</p>
+        <span class="clinical-weeks">Major Rotation</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">🤱</div>
+        <h4>Obstetrics & Gynaecology</h4>
+        <p>Three-week dedicated posting in the O&G department covering antenatal, labour room, postnatal, and gynaecological nursing care.</p>
+        <span class="clinical-weeks">3 Weeks</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">🧒</div>
+        <h4>Paediatric Unit</h4>
+        <p>Clinical exposure to child health nursing, neonatal care, and paediatric medical-surgical conditions within NAUTH's Paediatric Department.</p>
+        <span class="clinical-weeks">Scheduled Rotation</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">🏃</div>
+        <h4>General Outpatient Dept (GOPD)</h4>
+        <p>Primary and ambulatory care nursing experience in one of Anambra State's busiest federal outpatient departments.</p>
+        <span class="clinical-weeks">Scheduled Rotation</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">⚕️</div>
+        <h4>Theatre & Oncology Unit</h4>
+        <p>Surgical theatre nursing including anaesthetic department experience, main OBA theatre, and recovery room unit training.</p>
+        <span class="clinical-weeks">Theatre Block</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">🧠</div>
+        <h4>Community & Mental Health</h4>
+        <p>Community health nursing postings and exposure to mental health and psychiatric nursing within affiliated NAUTH units.</p>
+        <span class="clinical-weeks">Community Block</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">🩻</div>
+        <h4>Specialist Units</h4>
+        <p>Access to NAUTH's specialist units including the recently commissioned Orthopaedic Outpatient Department and other advanced care areas.</p>
+        <span class="clinical-weeks">Elective Postings</span>
+      </div>
+      <div class="clinical-card">
+        <div class="clinical-icon">📋</div>
+        <h4>Total Clinical Hours</h4>
+        <p>Across three years, each student accumulates a minimum of 33 weeks of supervised clinical posting — one of the most comprehensive training structures in Nigerian nursing education.</p>
+        <span class="clinical-weeks">33 Weeks Total</span>
+      </div>
+    </div>
+    <div class="clinical-cta">
+      <div class="clinical-cta-text">
+        <h3>Train Where Nigeria's Best Nurses Are Made</h3>
+        <p>NAUTH is a federal hospital with over 30 departments — your training environment is unmatched.</p>
+      </div>
+      <a href="#admissions" class="btn-primary" style="white-space:nowrap;">Apply for 2026/2027</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">News & Announcements</div>
+      <h2 class="section-title">Latest Updates</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-featured">
+        <div class="news-featured-img">
+          📢
+          <span class="news-featured-label">Admissions</span>
+        </div>
+        <div class="news-featured-body">
+          <h3>2026/2027 Admission Forms Now Available — General Nursing & Midwifery</h3>
+          <p>The School of Nursing, Nnamdi Azikiwe University Teaching Hospital (NAUTH) Nnewi is pleased to announce that admission forms for the 2026/2027 academic session are now on sale. Suitably qualified candidates are invited to apply for the Three-Year General Nursing Programme and the Midwifery Programme. Forms are available at the School of Nursing Office, NAUTH. Visit us for enquiries or call 08069027868 / 08035681243.</p>
+          <div class="news-meta">
+            <span>📅 April 2026</span>
+            <span>🏥 School of Nursing, NAUTH</span>
+          </div>
+        </div>
+      </div>
+      <div class="news-sidebar">
+        <div class="news-item">
+          <div class="news-item-img">🎓</div>
+          <div class="news-item-content">
+            <h4>New Session Orientation for 2025/2026 Intake Successfully Completed</h4>
+            <p>📅 March 2026 · NAUTH, Nnewi</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-img">🏥</div>
+          <div class="news-item-content">
+            <h4>NAUTH Orthopaedic Outpatient Department Commissioned — New Clinical Site</h4>
+            <p>📅 January 2026 · NAUTH Campus</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-img">✅</div>
+          <div class="news-item-content">
+            <h4>2025/2026 Admission List — 1st Batch Released</h4>
+            <p>📅 October 2025 · Admissions Office</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-img">📋</div>
+          <div class="news-item-content">
+            <h4>NMCN Accreditation Inspection Successfully Completed</h4>
+            <p>📅 August 2025 · School of Nursing</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-img">🌟</div>
+          <div class="news-item-content">
+            <h4>NAUTH Named Among Top Federal Teaching Hospitals in Nigeria 2025</h4>
+            <p>📅 July 2025 · Federal Ministry of Health</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head gallery-head center">
+      <div class="section-label">Gallery</div>
+      <h2 class="section-title">Life at NAUTH School of Nursing</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.5);margin:0 auto 3rem;">A glimpse into our campus, clinical environment, and student community.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall g1">
+        <div class="gallery-img">🏛️</div>
+        <div class="gallery-overlay"><span>NAUTH Campus</span></div>
+      </div>
+      <div class="gallery-item g2">
+        <div class="gallery-img">📚</div>
+        <div class="gallery-overlay"><span>Lecture Halls</span></div>
+      </div>
+      <div class="gallery-item g3">
+        <div class="gallery-img">🔬</div>
+        <div class="gallery-overlay"><span>Skills Lab</span></div>
+      </div>
+      <div class="gallery-item tall g4">
+        <div class="gallery-img">🏥</div>
+        <div class="gallery-overlay"><span>Clinical Wards</span></div>
+      </div>
+      <div class="gallery-item wide g5">
+        <div class="gallery-img">👩‍⚕️</div>
+        <div class="gallery-overlay"><span>Clinical Training</span></div>
+      </div>
+      <div class="gallery-item g6">
+        <div class="gallery-img">🎓</div>
+        <div class="gallery-overlay"><span>Graduation Day</span></div>
+      </div>
+      <div class="gallery-item g7">
+        <div class="gallery-img">👶</div>
+        <div class="gallery-overlay"><span>Paediatric Unit</span></div>
+      </div>
+      <div class="gallery-item g8">
+        <div class="gallery-img">🤝</div>
+        <div class="gallery-overlay"><span>Student Life</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-label">Contact Us</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Have questions about admissions, programs, or the school? Reach us directly or send a message below.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div class="contact-card-text">
+            <h4>Address</h4>
+            <p>School of Nursing, NAUTH<br/>New Oba-Nnewi Road<br/>Nnewi, Anambra State, Nigeria</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-text">
+            <h4>Phone Numbers</h4>
+            <a href="tel:08069027868">08069027868</a><br/>
+            <a href="tel:08035681243">08035681243</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🌐</div>
+          <div class="contact-card-text">
+            <h4>Parent Institution</h4>
+            <a href="https://www.nauthnnewi.org.ng" target="_blank">www.nauthnnewi.org.ng</a><br/>
+            <p style="margin-top:.3rem;">NAUTH Official Website</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div class="contact-card-text">
+            <h4>Office Hours</h4>
+            <p>Monday – Friday: 8:00 AM – 4:00 PM<br/>Saturday: 9:00 AM – 1:00 PM</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🐦</div>
+          <div class="contact-card-text">
+            <h4>Social Media</h4>
+            <a href="#">@sonnauth_nnewi</a> on X (Twitter)<br/>
+            <a href="#">School of Nursing NAUTH</a> on Facebook
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send an Enquiry</h3>
+        <p>Fill out the form below and we'll get back to you within 2 working days.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="e.g. Chisom"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="e.g. Okonkwo"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="080xxxxxxxx"/>
+        </div>
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select id="enquiryType">
+            <option value="">-- Select --</option>
+            <option>General Nursing Admission</option>
+            <option>Post-Basic Nursing Admission</option>
+            <option>Midwifery Programme</option>
+            <option>Academic Records / Results</option>
+            <option>Clinical Posting</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" placeholder="Type your question or message here..."></textarea>
+        </div>
+        <button class="btn-primary btn-full" onclick="submitForm()" style="cursor:pointer;">Send Enquiry</button>
+        <div class="form-success" id="formSuccess">✅ Thank you! Your enquiry has been received. We'll respond within 2 working days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="nav-brand">
+        <div class="nav-logo">N</div>
+        <div class="nav-title">
+          <span>School of Nursing</span>
+          <span>NAUTH · Nnewi</span>
+        </div>
+      </a>
+      <p>Producing Nigeria's finest nursing professionals through academic rigour and unparalleled clinical training within a Federal Teaching Hospital.</p>
+      <div class="social-links" style="margin-top:1.2rem;">
+        <a class="social-link" href="#" title="Facebook">f</a>
+        <a class="social-link" href="#" title="Twitter/X">𝕏</a>
+        <a class="social-link" href="#" title="Instagram">📸</a>
+        <a class="social-link" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About the School</a>
+      <a href="#programs">Our Programmes</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#clinical">Clinical Training</a>
+      <a href="#news">News & Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <a href="#programs">General Nursing (RN)</a>
+      <a href="#programs">Post-Basic Nursing</a>
+      <a href="#programs">Midwifery (RM)</a>
+      <a href="#admissions">Entry Requirements</a>
+      <a href="#admissions">How to Apply</a>
+      <a href="#admissions">Admission FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>NAUTH</h4>
+      <a href="https://www.nauthnnewi.org.ng" target="_blank">NAUTH Official Site</a>
+      <a href="#">Hospital Portal</a>
+      <a href="#">NMCN Accreditation</a>
+      <a href="#">Federal Ministry of Health</a>
+      <a href="#">UNIZIK Department of Nursing</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 School of Nursing, Nnamdi Azikiwe University Teaching Hospital, Nnewi. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,.2);font-size:.75rem;">Mockup Design — NAUTH Digital Revamp Project</p>
+  </div>
+</footer>
+
+<!-- PROGRAM MODALS -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Programme Details</h3>
+        <p id="modalSub">School of Nursing, NAUTH Nnewi</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <a href="#admissions" class="btn-primary" onclick="closeModal();return true;">Apply Now</a>
+      <a href="#contact" class="btn-outline" style="color:var(--navy);border-color:var(--border);" onclick="closeModal();return true;">Enquire</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// Mobile menu
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').style.display = 'none';
+}
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.style.boxShadow = window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,.3)' : 'none';
+});
+
+// Program modals
+const programs = {
+  general: {
+    title: 'General Nursing Programme (RN)',
+    sub: '3-Year Full-Time Programme',
+    body: `
+      <p>The three-year General Nursing Programme at NAUTH Nnewi is fully accredited by the Nursing and Midwifery Council of Nigeria (NMCN). It combines classroom instruction, skills laboratory practice, and intensive clinical postings across all major wards of NAUTH.</p>
+      <div class="modal-tags">
+        <span class="modal-tag">Full Accreditation</span>
+        <span class="modal-tag">Federal Hospital Training</span>
+        <span class="modal-tag">NMCN Registered</span>
+        <span class="modal-tag">60 Intake Per Year</span>
+      </div>
+      <table class="modal-table">
+        <tr><td>Duration</td><td>3 Years (6 Semesters)</td></tr>
+        <tr><td>Qualification</td><td>Registered Nurse (RN) Certificate</td></tr>
+        <tr><td>Clinical Weeks</td><td>33 Weeks across all NAUTH Departments</td></tr>
+        <tr><td>Application Fee</td><td>₦15,000</td></tr>
+        <tr><td>Form Sales</td><td>January – April, annually</td></tr>
+        <tr><td>Entrance Exam</td><td>July/August (Date announced)</td></tr>
+        <tr><td>O'Level Requirement</td><td>5 Credits — English, Maths, Biology, Chemistry, Physics</td></tr>
+        <tr><td>Sittings Allowed</td><td>Maximum 2 sittings (WAEC + NECO combinable)</td></tr>
+        <tr><td>Admission Quota</td><td>60 students per session</td></tr>
+      </table>
+    `
+  },
+  postbasic: {
+    title: 'Post-Basic Nursing Programme',
+    sub: '2-Year Specialist Programme for Registered Nurses',
+    body: `
+      <p>The Post-Basic Nursing Programme offers qualified Registered Nurses the opportunity to specialise in advanced clinical nursing disciplines. Training takes place within NAUTH's specialist departments under experienced nursing faculty.</p>
+      <div class="modal-tags">
+        <span class="modal-tag">Specialist Training</span>
+        <span class="modal-tag">For Registered Nurses</span>
+        <span class="modal-tag">Advanced Clinical Practice</span>
+      </div>
+      <table class="modal-table">
+        <tr><td>Duration</td><td>2 Years</td></tr>
+        <tr><td>Entry Requirement</td><td>Valid RN Certificate + Clinical Experience</td></tr>
+        <tr><td>Available Tracks</td><td>Medical-Surgical, Paediatric, Community Health, Psychiatric, O&G</td></tr>
+        <tr><td>Mode</td><td>Full-time, Residential</td></tr>
+        <tr><td>Enquiries</td><td>Visit School of Nursing Office, NAUTH</td></tr>
+      </table>
+    `
+  },
+  midwifery: {
+    title: 'Midwifery Programme (RM)',
+    sub: '18-Month Specialist Midwifery Training',
+    body: `
+      <p>The Midwifery Programme provides qualified nurses with specialist training in maternal health, obstetrics, labour management, neonatal care, and gynaecological nursing within NAUTH's fully equipped Obstetrics & Gynaecology Department.</p>
+      <div class="modal-tags">
+        <span class="modal-tag">Currently Open</span>
+        <span class="modal-tag">Form On Sale</span>
+        <span class="modal-tag">O&G Specialist Training</span>
+      </div>
+      <table class="modal-table">
+        <tr><td>Duration</td><td>18 Months</td></tr>
+        <tr><td>Entry Requirement</td><td>Active RN Registration (NMCN)</td></tr>
+        <tr><td>Qualification</td><td>Registered Midwife (RM) Certificate</td></tr>
+        <tr><td>Training Site</td><td>NAUTH O&G Department, Nnewi</td></tr>
+        <tr><td>Status</td><td>Form currently on sale</td></tr>
+        <tr><td>Enquiries</td><td>Visit School of Nursing, NAUTH</td></tr>
+      </table>
+    `
+  }
+};
+
+function openModal(key){
+  const p = programs[key];
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalSub').textContent = p.sub;
+  document.getElementById('modalBody').innerHTML = p.body;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e){
+  if(!e || e.target === document.getElementById('modalOverlay')){
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+// Form submit
+function submitForm(){
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const type  = document.getElementById('enquiryType').value;
+  if(!fname || !email || !type){
+    alert('Please fill in your name, email, and enquiry type.');
+    return;
+  }
+  document.getElementById('formSuccess').style.display = 'block';
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('enquiryType').value = '';
+  document.getElementById('message').value = '';
+  setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 6000);
+}
+
+// Entrance animation on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('.hero-left > *').forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity .6s ease ${i*.12}s, transform .6s ease ${i*.12}s`;
+    setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, 80 + i*80);
+  });
+});
+</script>
+</body>
+</html>
